@@ -4,7 +4,7 @@
 
 ## 읽는 순서
 
-1. [`index.html`](index.html) — 전체 문서 (요약 → 기술 역량 → 고객 문제·역할 → 구성도·주소표 → 구역별 설명 → 설계 이유 → 시험 결과 → 문제 해결 사례 → 한계)
+1. [`index.html`](index.html) — 포트폴리오 보고서 (개요 → 진행 단계 → 네트워크 구성 → 기반 서비스 → 보안 구성 → 설계 결정 → 문제 해결 → 1·2단계 비교 → 구성도). 스타일은 `style.css`
 2. [`img/`](img/) — 구성도 8장 (SVG와 PNG)
    - `00-overview` 전체 토폴로지
    - `01-edge-vpn` 외부·경계·VPN
@@ -14,6 +14,7 @@
    - `05-mgmt-logs` 관리·로그·백업
    - `06-erp-integration` ERP와 데이터센터 연동
    - `07-ai-agent` AI Agent
+   - `real-topology-1.jpg`, `real-topology.webp` 1단계·2단계 GNS3 실제 화면
 3. [`evidence/`](evidence/) — 시험 증거
    - `agent-tests/test-report.md` Agent 자체 시험 결과
    - `agent-real-model/` 실제 모델로 조사한 보고서 4건
