@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기업 네트워크 구축 및 보안 인프라 고도화 · 포트폴리오</title>
-<meta name="description" content="GNS3·VirtualBox 환경에서 3계층 캠퍼스 네트워크를 구축하고 방화벽·VPN·IPS·WAF·SWG·SIEM으로 보안 인프라를 고도화한 팀 프로젝트 보고서">
+<meta name="description" content="GNS3·VirtualBox 환경에서 3계층 캠퍼스 네트워크를 구축하고 방화벽·VPN·IPS·WAF·SWG·SIEM으로 보안 인프라를 고도화한 팀 프로젝트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,16 +14,15 @@
   <div class="wrap">
     <p class="eyebrow">Portfolio · Team Project · 2026.09 – 2026.11</p>
     <h1>기업 네트워크 구축 및<br>보안 인프라 고도화</h1>
-    <p class="lead">GNS3·VirtualBox 가상 환경에서 한 거점(10.14.0.0/16)의 3계층 네트워크와 서버를 구축하고, 그 위에 방화벽·VPN·IPS/IDS·WAF·SWG·SIEM과 AI 조사 보조를 더해 보안 인프라로 고도화한 기록입니다.</p>
-    <dl class="facts">
-      <div><dt>형태</dt><dd>팀 프로젝트, 2단계</dd></div>
-      <div><dt>담당</dt><dd>거점 네트워크·서버·보안 전반</dd></div>
-      <div><dt>규모</dt><dd>스위치 11대 · 서버/보안 VM 12대</dd></div>
-      <div><dt>환경</dt><dd>GNS3, Cisco IOS(c3745), VirtualBox, pfSense 2.7, Rocky Linux 9</dd></div>
-    </dl>
-    <ul class="tags">
-      <li>OSPF</li><li>HSRP</li><li>STP</li><li>VLAN</li><li>pfSense</li><li>IPsec IKEv2</li><li>Suricata</li><li>ModSecurity</li><li>Squid</li><li>Wazuh</li><li>BIND</li><li>MariaDB</li><li>MCP</li>
+    <p class="lead">한 거점(10.14.0.0/16)의 <b>3계층 네트워크와 서버를 직접 구축</b>하고, 그 위에 <b>방화벽·VPN·IPS·WAF·SIEM</b>을 더해 보안 인프라로 고도화했습니다.</p>
+    <ul class="stats">
+      <li><strong>11</strong><span>Cisco 스위치</span></li>
+      <li><strong>12</strong><span>서버·보안 VM</span></li>
+      <li><strong>6</strong><span>업무·서버 VLAN</span></li>
+      <li><strong>2</strong><span>IPsec VPN 터널</span></li>
+      <li><strong>2쌍</strong><span>인라인 IPS</span></li>
     </ul>
+    <p class="env">GNS3 · Cisco IOS(c3745) · VirtualBox · pfSense 2.7 · Rocky Linux 9 · Ubuntu 24.04</p>
   </div>
 </header>
 
@@ -31,360 +30,300 @@
 <nav class="toc" aria-label="목차">
   <p class="toc-title">목차</p>
   <ol>
-    <li><a href="#overview">개요</a></li>
+    <li><a href="#summary">한눈에 보기</a></li>
     <li><a href="#stages">진행 단계</a></li>
     <li><a href="#network">네트워크 구성</a></li>
     <li><a href="#services">기반 서비스</a></li>
     <li><a href="#security">보안 구성</a></li>
     <li><a href="#design">설계 결정</a></li>
-    <li><a href="#trouble">문제 해결</a></li>
     <li><a href="#changes">1단계 → 2단계</a></li>
     <li><a href="#diagrams">구성도</a></li>
   </ol>
+  <button type="button" class="toggle-all" data-open="false">세부 항목 모두 펼치기</button>
 </nav>
 
 <main>
 
-<!-- 1 -->
-<section id="overview">
-  <h2><span class="num">01</span>개요</h2>
-  <p>쇼핑몰을 운영하는 회사의 한 거점 IT 인프라를 맡아, 먼저 업무가 돌아가는 네트워크와 서버를 만들고(1단계), 이어서 외부 공개 웹 보호·데이터센터 연동·접근 통제·로그 관제 요구에 맞춰 보안 계층을 덧입혔습니다(2단계).</p>
-  <div class="cards three">
-    <article class="card">
-      <h3>계층형 네트워크</h3>
-      <p>Core·Dist·Access 3계층, OSPF와 ECMP, HSRP·STP 이중화</p>
-    </article>
-    <article class="card">
-      <h3>다중 보안 계층</h3>
-      <p>pfSense, IPsec VPN, Suricata IPS/IDS, WAF, SWG, 호스트 방화벽</p>
-    </article>
-    <article class="card">
-      <h3>관제와 조사</h3>
-      <p>Wazuh SIEM·FIM, 관리망 분리, 읽기 전용 MCP 기반 AI Agent</p>
-    </article>
-  </div>
+<!-- 01 -->
+<section id="summary">
+  <h2><span class="num">01</span>한눈에 보기 · 내가 한 일</h2>
+  <ol class="did">
+    <li><b>3계층 네트워크 설계·구축</b><span>Core 2 · Dist 4 · Access 5, 2계층에서 <mark>서비스 중단 없이 3계층으로 전환</mark></span></li>
+    <li><b>라우팅과 이중화</b><span><mark>OSPF + ECMP</mark>로 Core 이중 경로, <mark>HSRP + STP Root 정렬</mark>로 게이트웨이 이중화</span></li>
+    <li><b>경계 방화벽과 VPN</b><span>pfSense 기본 차단 정책, <mark>IPsec IKEv2 사이트 간 VPN 2개</mark>, 터널 범위 최소화</span></li>
+    <li><b>다중 보안 계층</b><span><mark>Suricata IPS 인라인 2쌍</mark> + IDS, WAF(ModSecurity), 웹 프록시(Squid)</span></li>
+    <li><b>관리·관제</b><span><mark>관리망(OOB) 분리</mark>, SSH 키 인증·점프 호스트, Wazuh SIEM 중앙 수집</span></li>
+    <li><b>기반 서비스</b><span>VLAN 설계, DHCP Relay, DNS 권한·캐시 분리, 웹·DB 서버</span></li>
+  </ol>
 </section>
 
-<!-- 2 -->
+<!-- 02 -->
 <section id="stages">
   <h2><span class="num">02</span>진행 단계</h2>
   <div class="timeline">
     <div class="step">
       <p class="when">1단계 · 2026.09 – 10</p>
       <h3>네트워크와 서버 구축</h3>
-      <ul>
-        <li>2계층(Collapsed Core)에서 3계층으로 재설계</li>
-        <li>OSPF Area 0, HSRP, VLAN별 STP</li>
-        <li>DHCP Relay, DNS 권한·캐시 분리, 웹·DB 서버</li>
-        <li>보안 영역은 범위에서 제외</li>
-      </ul>
+      <p>3계층 스위칭·라우팅, 이중화, DHCP·DNS·웹·DB<br><small>보안은 범위에서 제외</small></p>
     </div>
+    <div class="arrow" aria-hidden="true">→</div>
     <div class="step accent">
       <p class="when">2단계 · 2026.10 – 11</p>
       <h3>보안 인프라 고도화</h3>
-      <ul>
-        <li>pfSense 경계 방화벽과 IPsec 사이트 간 VPN</li>
-        <li>IPS 인라인 2쌍, IDS, WAF, SWG</li>
-        <li>관리망(OOB) 분리, Wazuh SIEM, 백업</li>
-        <li>ERP와 데이터센터 API 연동, AI 조사 보조</li>
-      </ul>
+      <p>방화벽·VPN·IPS/IDS·WAF·SWG, 관리망 분리, SIEM</p>
     </div>
   </div>
 </section>
 
-<!-- 3 -->
+<!-- 03 -->
 <section id="network">
   <h2><span class="num">03</span>네트워크 구성</h2>
+<pre class="diagram">인터넷 · 지점(WAN)
+        │
+   <em>pfSense</em> (방화벽·VPN) ── IPS 쌍 B ── 로그 구역
+        │
+     IPS 쌍 A
+        │
+   Transit · VLAN 400 ── WAF, SWG
+        │
+   <em>Core-SW1 / Core-SW2</em>      백본 라우팅
+        │  VLAN 402·403 (OSPF)
+   <em>Dist-SW1~4</em>               게이트웨이 (SVI + HSRP)
+        │
+   <em>Access-SW1~5</em>             부서 VLAN 410~450</pre>
 
-  <h3>3.1 계층 구조</h3>
-<pre class="diagram">인터넷(ISP)          지점·데이터센터(WAN)
-     │                      │
-     └──── pfSense (방화벽·VPN) ── IPS 쌍 B ── 로그 구역
-                │
-             IPS 쌍 A
-                │
-   Transit 구간 · VLAN 400 (10.14.0.32/29) ── WAF, SWG
-                │
-   Core-SW1 / Core-SW2            ← 백본 라우팅
-                │  VLAN 402 / 403 (OSPF)
-   Dist-SW1~4 (2대씩 쌍 2조)      ← 부서 VLAN 게이트웨이 (SVI + HSRP)
-                │
-   Access-SW1~5                   ← 부서 VLAN 410~450</pre>
-  <ul>
-    <li>처음에는 Core가 Dist 역할까지 하는 2계층(Collapsed Core)이었습니다. Access를 늘릴수록 Core 포트가 모자라고 이중화가 Core 두 대에 몰려, <strong>Dist 4대를 넣어 3계층으로 재설계</strong>했습니다. 운영 중인 DHCP·DNS·웹 서비스는 멈추지 않고 전환했습니다.</li>
-    <li>각 Dist를 Core 두 대에 모두 연결해, Core 한 대가 내려가도 통신이 유지됩니다.</li>
-    <li>2단계에서는 WAN과 Core 사이에 pfSense와 Transit 구간을 끼워 넣고, 아래 구조는 그대로 유지했습니다.</li>
-  </ul>
+  <details>
+    <summary><span class="sid">3.1</span>계층 구조<span class="key">2계층 → 3계층 재설계</span></summary>
+    <div class="body">
+      <ul>
+        <li>Collapsed Core는 Access를 늘릴수록 Core 포트와 이중화가 한계 → <b>Dist 4대를 추가해 3계층으로 전환</b></li>
+        <li>운영 중인 DHCP·DNS·웹 서비스는 <b>중단 없이</b> 전환</li>
+        <li>각 Dist를 Core 두 대에 모두 연결해 Core 단일 장애에도 통신 유지</li>
+      </ul>
+    </div>
+  </details>
 
-  <h3>3.2 라우팅</h3>
-  <ul>
-    <li><strong>OSPF Area 0</strong> — Core와 Dist 사이를 라우팅 전용 VLAN 402·403으로 연결하고, 주요 경로는 ECMP로 Core 두 대에 함께 등록됩니다. 사용자 VLAN에는 passive-interface를 걸어 인접이 생기지 않게 했습니다.</li>
-    <li><strong>라우팅 전용 VLAN과 SVI</strong> — c3745의 NM-16ESW 포트는 L2 전용이라 라우팅 포트를 만들 수 없어, VLAN과 SVI로 L3 링크를 대신했습니다.</li>
-    <li><strong>정적 경로(2단계)</strong> — Core에서 서버 대역(10.14.90.0/24)으로 가는 경로를 VLAN 400을 거쳐 pfSense로 보내고, pfSense에서 지점으로 가는 경로는 WAN에 고정해 VPN 트래픽이 인터넷 쪽으로 새지 않게 했습니다.</li>
-  </ul>
+  <details>
+    <summary><span class="sid">3.2</span>라우팅<span class="key">OSPF Area 0 · ECMP · 정적 경로</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>OSPF Area 0</b> — Core↔Dist를 VLAN 402·403으로 연결, 주요 경로는 <b>ECMP</b>로 양쪽 Core에 등록</li>
+        <li>사용자 VLAN은 <b>passive-interface</b>로 인접 차단</li>
+        <li>c3745 NM-16ESW 포트가 L2 전용 → <b>라우팅 전용 VLAN + SVI</b>로 L3 링크 대체</li>
+        <li>2단계: 서버 대역은 pfSense로, 지점 방향은 WAN으로 <b>정적 경로 고정</b></li>
+      </ul>
+    </div>
+  </details>
 
-  <h3>3.3 이중화</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>방식</th><th>구성</th></tr></thead>
-    <tbody>
-      <tr><td>HSRP</td><td>Dist-SW1/2가 VLAN 410·420, Dist-SW3/4가 VLAN 430·440·450 담당. Active priority 110, Standby 90, preempt. 가상 게이트웨이 .1, 장비 .2/.3</td></tr>
-      <tr><td>STP</td><td>VLAN마다 Root를 HSRP Active와 같은 Dist에 맞춰 트래픽 경로와 게이트웨이를 일치</td></tr>
-      <tr><td>이중 업링크</td><td>Access와 서버 집선 스위치(SRV-AGG)를 Dist 두 대에 모두 연결</td></tr>
-    </tbody>
-  </table></div>
+  <details>
+    <summary><span class="sid">3.3</span>이중화<span class="key">HSRP · STP Root 정렬 · 이중 업링크</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>HSRP</b> — Dist 쌍마다 Active 110 / Standby 90, preempt. VIP .1, 장비 .2/.3</li>
+        <li><b>STP</b> — VLAN별 Root를 HSRP Active와 같은 Dist로 맞춰 경로 일치</li>
+        <li>Access·서버 집선 스위치를 Dist 두 대에 <b>이중 업링크</b></li>
+      </ul>
+    </div>
+  </details>
 
-  <h3>3.4 주소와 VLAN</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>VLAN / 구역</th><th>대역</th><th>용도</th></tr></thead>
-    <tbody>
-      <tr><td>410 DEV</td><td>10.14.10.0/24</td><td rowspan="5">부서 PC · VLAN당 이론상 251대, 합계 1,255대</td></tr>
-      <tr><td>420 ADM</td><td>10.14.20.0/24</td></tr>
-      <tr><td>430 HRF</td><td>10.14.30.0/24</td></tr>
-      <tr><td>440 SHOP</td><td>10.14.40.0/24</td></tr>
-      <tr><td>450 CS</td><td>10.14.50.0/24</td></tr>
-      <tr><td>490 서버</td><td>10.14.90.0/24</td><td>DHCP .10 · IT-DB .11 · DNS-01 .12 · CNS .13 · ERP-WEB .14 (게이트웨이 pfSense)</td></tr>
-      <tr><td>400 Transit</td><td>10.14.0.32/29</td><td>pfSense .33 · Core .34/.35 · WAF .36 · SWG .37</td></tr>
-      <tr><td>402</td><td>10.14.0.8/29</td><td>Core-SW1 ↔ Dist 전체 라우팅 링크</td></tr>
-      <tr><td>403</td><td>10.14.0.16/29</td><td>Core-SW2 ↔ Dist 전체 라우팅 링크</td></tr>
-      <tr><td>WAN 구간</td><td>10.14.0.0/30</td><td>pfSense ↔ WAN 라우터</td></tr>
-      <tr><td>관리망(OOB)</td><td>10.14.200.0/24</td><td>서버 관리 NIC · 점프 호스트 · 관리 PC</td></tr>
-      <tr><td>로그 구역</td><td>10.14.210.0/24</td><td>IPS 쌍 B 뒤쪽 · LogSRV</td></tr>
-    </tbody>
-  </table></div>
+  <details>
+    <summary><span class="sid">3.4</span>주소와 VLAN<span class="key">부서 VLAN 5개 · 서버 · Transit · 관리 · 로그</span></summary>
+    <div class="body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>VLAN / 구역</th><th>대역</th><th>용도</th></tr></thead>
+        <tbody>
+          <tr><td>410~450</td><td>10.14.10~50.0/24</td><td>부서 PC (DEV·ADM·HRF·SHOP·CS), 이론상 1,255대</td></tr>
+          <tr><td>490</td><td>10.14.90.0/24</td><td>서버 (게이트웨이 pfSense)</td></tr>
+          <tr><td>400</td><td>10.14.0.32/29</td><td>Transit — pfSense·Core·WAF·SWG</td></tr>
+          <tr><td>402 / 403</td><td>10.14.0.8/29 · .16/29</td><td>Core↔Dist 라우팅 링크</td></tr>
+          <tr><td>관리망</td><td>10.14.200.0/24</td><td>서버 관리 NIC, 점프 호스트</td></tr>
+          <tr><td>로그 구역</td><td>10.14.210.0/24</td><td>LogSRV</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
 </section>
 
-<!-- 4 -->
+<!-- 04 -->
 <section id="services">
   <h2><span class="num">04</span>기반 서비스</h2>
-  <div class="cards two">
-    <article class="card">
-      <h3>DHCP</h3>
+
+  <details>
+    <summary><span class="sid">4.1</span>DHCP<span class="key">Relay · HSRP VIP 배포 · WPAD</span></summary>
+    <div class="body">
       <ul>
-        <li>VLAN별 범위 할당, 서버는 고정 IP</li>
-        <li>Dist SVI의 ip helper-address로 Relay</li>
-        <li>게이트웨이로 HSRP 가상 주소를 내려 Dist 장애에도 설정 변경 불필요</li>
-        <li>옵션 252(WPAD)로 프록시 설정 자동 배포(2단계)</li>
+        <li>Dist SVI의 <b>ip helper-address</b>로 Relay</li>
+        <li>게이트웨이로 <b>HSRP VIP</b>를 내려 Dist 장애에도 클라이언트 설정 불변</li>
+        <li>옵션 252(WPAD)로 프록시 설정 자동 배포</li>
       </ul>
-    </article>
-    <article class="card">
-      <h3>DNS 분리 (BIND)</h3>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">4.2</span>DNS<span class="key">권한·캐시 서버 분리 · 영역별 포워딩</span></summary>
+    <div class="body">
       <ul>
-        <li>DNS-01: 사내 영역 권한 서버</li>
-        <li>CNS: 직원 PC용 캐시·포워더</li>
-        <li>영역별 포워딩 — 사내 → DNS-01, 데이터센터 도메인 → VPN 너머 DNS, 그 외 → 외부</li>
+        <li>DNS-01은 <b>사내 영역 권한 서버</b>, CNS는 <b>직원용 캐시·포워더</b> (BIND)</li>
+        <li>사내 → DNS-01, 데이터센터 도메인 → VPN 너머 DNS, 그 외 → 외부</li>
       </ul>
-    </article>
-    <article class="card">
-      <h3>웹·DB</h3>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">4.3</span>웹·DB 서버<span class="key">2단계에서 웹과 DB 분리</span></summary>
+    <div class="body">
       <ul>
-        <li>1단계: Apache·PHP-FPM·MariaDB 한 서버에 쇼핑몰과 QA 시스템</li>
-        <li>2단계: ERP-WEB(웹)과 IT-DB(DB)로 분리</li>
+        <li>1단계: Apache·PHP·MariaDB를 한 서버에서 운영</li>
+        <li>2단계: <b>ERP-WEB(웹)과 IT-DB(DB)로 분리</b>, DB는 웹 서버에서만 접속</li>
+        <li>모든 서버 시간은 pfSense 기준으로 동기(chrony)</li>
       </ul>
-    </article>
-    <article class="card">
-      <h3>시간 동기</h3>
-      <ul>
-        <li>pfSense가 외부 NTP에 맞추고 모든 서버가 pfSense 기준으로 동기(chrony)</li>
-        <li>여러 로그를 같은 시각으로 대조하는 관제의 기반</li>
-      </ul>
-    </article>
-  </div>
+    </div>
+  </details>
 </section>
 
-<!-- 5 -->
+<!-- 05 -->
 <section id="security">
   <h2><span class="num">05</span>보안 구성</h2>
 
   <div class="flow">
     <p class="flow-title">업무 웹 요청이 지나는 경로</p>
     <ol>
-      <li>직원 PC</li><li>Core ACL<br><small>80·443만</small></li><li>WAF</li><li>IPS 쌍 A</li><li>pfSense</li><li>IPS 쌍 B</li><li>ERP 서버</li>
+      <li>직원 PC</li><li>Core ACL<br><small>80·443만</small></li><li class="hl">WAF</li><li class="hl">IPS 쌍 A</li><li class="hl">pfSense</li><li class="hl">IPS 쌍 B</li><li>ERP 서버</li>
     </ol>
   </div>
 
-  <h3>5.1 경계 방화벽 · pfSense</h3>
-  <ul>
-    <li>인터넷과 지점을 서로 다른 인터페이스로 받고, 인터페이스별 규칙은 <strong>기본 차단 + 전부 기록</strong></li>
-    <li>인터넷 방향 아웃바운드 NAT(hybrid), WAN 라우터에서 IKE(UDP 500/4500)·ESP를 pfSense로 정적 NAT</li>
-    <li>서버 구역을 pfSense 뒤에 두어 직원→서버, WAF→서버 통신이 모두 방화벽을 거침</li>
-  </ul>
-
-  <h3>5.2 사이트 간 VPN · IPsec IKEv2</h3>
-  <div class="table-wrap"><table>
-    <tbody>
-      <tr><th>터널</th><td>서비스 DC, 물류 DC (물류센터용은 설정만 준비)</td></tr>
-      <tr><th>교섭(IKE)</th><td>AES-256 · SHA-256 · DH14 · NAT-T · DPD</td></tr>
-      <tr><th>데이터(ESP)</th><td>AES-GCM-256</td></tr>
-      <tr><th>터널 범위</th><td>서버 대역(10.14.90.0/24)과 SWG 주소(/32)만</td></tr>
-      <tr><th>접근 통제</th><td>인터페이스 탭 + IPsec 탭 두 겹 규칙, 상대에서 본사로 들어오는 규칙 없음</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">직원망과 관리망은 어느 터널에도 넣지 않아, 지점에서 들어올 길 자체가 없습니다.</p>
-
-  <h3>5.3 침입 방지·탐지 · Suricata</h3>
-  <ul>
-    <li><strong>IPS 인라인 2쌍</strong> — 쌍 A는 pfSense ↔ Transit, 쌍 B는 pfSense ↔ 로그 구역</li>
-    <li><strong>IDS(패시브)</strong> — TAP 허브로 WAN 구간을 복사해 탐지만</li>
-    <li><strong>사용자 정의 시그니처(LEAK-DEST)</strong> — 금지 목적지로 나가는 통신 경보, EVE 로그는 SIEM으로</li>
-  </ul>
-
-  <h3>5.4 웹 방화벽 · WAF</h3>
-  <ul>
-    <li>nginx + ModSecurity(OWASP CRS) 차단 모드, TLS 종단, 자체 CA</li>
-    <li>Transit 구간에 두고 Core ACL로 80·443만 허용, 서버 쪽 Apache는 WAF 주소만 수신</li>
-  </ul>
-
-  <h3>5.5 웹 프록시 · SWG (Squid)</h3>
-  <ul>
-    <li>직원 PC는 WPAD로 받은 프록시만 사용, 직접 80·443은 pfSense에서 차단</li>
-    <li>사설 대역과 차단 목록(파일 공유·붙여넣기 사이트) 차단, 목적지 도메인 기록</li>
-  </ul>
-
-  <h3>5.6 유출 통제</h3>
-  <ul>
-    <li>서버는 인터넷으로 직접 나가지 못하고 허용된 목적지로만 통신</li>
-    <li>본문이 아닌 목적지 기준으로 통제·기록 — 암호화 트래픽 한계와 개인정보 처리 위험을 고려</li>
-  </ul>
-
-  <h3>5.7 서버 보안과 관리망</h3>
-  <div class="table-wrap"><table>
-    <tbody>
-      <tr><th>호스트 방화벽</th><td>firewalld, ufw — 서버마다 필요한 출발지만 허용</td></tr>
-      <tr><th>접근 제어</th><td>SELinux, Apache 접근 제한</td></tr>
-      <tr><th>SSH</th><td>허용 사용자 목록 + 키 인증, 비밀번호 접속 거부</td></tr>
-      <tr><th>관리망(OOB)</th><td>모든 서버에 두 번째 NIC, SSH 출발지는 점프 호스트와 관리 PC뿐</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>5.8 데이터베이스 · MariaDB</h3>
-  <ul>
-    <li>앱 계정은 ERP-WEB에서만 접속, 표별 읽기·쓰기 권한만 부여</li>
-    <li>감사 플러그인 사용, 감사 기록 표는 추가·조회만 가능</li>
-    <li>3306 포트는 ERP-WEB 출발지만 허용</li>
-  </ul>
-
-  <h3>5.9 보안 관제 · Wazuh SIEM</h3>
-  <div class="cards two">
-    <article class="card">
-      <h4>수집</h4>
+  <details>
+    <summary><span class="sid">5.1</span>경계 방화벽 · pfSense<span class="key">기본 차단 · 서버 구역을 방화벽 뒤로</span></summary>
+    <div class="body">
       <ul>
-        <li>pfSense — syslog UDP</li>
-        <li>IPS·SWG·서버 — rsyslog TCP 514</li>
-        <li>에이전트 — 1514/1515</li>
+        <li>인터페이스별 규칙 <b>기본 차단 + 전부 기록</b></li>
+        <li>아웃바운드 NAT, WAN 라우터에서 IKE·ESP를 pfSense로 정적 NAT</li>
+        <li>서버 구역 게이트웨이를 pfSense로 옮겨 <b>서버행 통신이 모두 방화벽·IPS를 경유</b></li>
       </ul>
-    </article>
-    <article class="card">
-      <h4>탐지</h4>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">5.2</span>사이트 간 VPN · IPsec IKEv2<span class="key">2개 터널 · 범위를 서버 대역으로 최소화</span></summary>
+    <div class="body">
       <ul>
-        <li>ERP 로그인 실패·반복, 접근 거부</li>
-        <li>WAF 차단·반복, DB 접속 거부, DB 감사</li>
-        <li>FIM — ERP-WEB·IT-DB·WAF 설정·앱 경로 변경</li>
+        <li>서비스 DC, 물류 DC와 연결 — IKE: AES-256·SHA-256·DH14 / ESP: AES-GCM-256</li>
+        <li>상대 팀과 <b>교섭 값·선택자를 대조</b>해 연결</li>
+        <li>터널에는 <b>서버 대역과 프록시 주소만</b> → 지점에서 직원망·관리망으로 들어올 길 없음</li>
       </ul>
-    </article>
-  </div>
-  <p>BackupSRV가 설정과 DB 백업을 SHA-256 목록과 함께 보관하고 점프 호스트 역할을 겸합니다.</p>
+    </div>
+  </details>
 
-  <h3>5.10 애플리케이션 보안 · ERP</h3>
-  <ul>
-    <li>서버 측 역할별 권한 검사, CSRF 토큰, 세션 쿠키 보안 속성, 매개변수화 쿼리, 출력 인코딩</li>
-    <li>업로드 방어 — 확장자·MIME·구조·크기 검사, 끝 뒤 덧붙은 내용 제거, 웹 루트 밖에 서버가 정한 이름으로 저장</li>
-    <li>데이터센터 API 연동(헤더 키 인증) — 쓰기는 “상대에 먼저 → 다시 읽어 확인 → ERP 반영”</li>
-    <li>연동 키는 파일에만 보관, 모든 변경은 감사 기록으로 SIEM에 전달</li>
-  </ul>
+  <details>
+    <summary><span class="sid">5.3</span>IPS / IDS · Suricata<span class="key">인라인 2쌍 · TAP 탐지 · 유출 시그니처</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>IPS 인라인 2쌍</b> — pfSense↔Transit, pfSense↔로그 구역</li>
+        <li><b>IDS</b> — TAP으로 WAN 구간을 복사해 탐지만</li>
+        <li>금지 목적지로 나가는 통신을 잡는 <b>사용자 정의 시그니처</b></li>
+      </ul>
+    </div>
+  </details>
 
-  <h3>5.11 AI 기반 보안 조사 보조</h3>
-  <ul>
-    <li><strong>MCP 서버</strong> — 경보 검색·조회, XDR 판정, 자산 조회의 읽기 전용 도구 4개</li>
-    <li><strong>XDR 판정</strong> — block / alert / record와 확신도, MITRE 기법 번호</li>
-    <li><strong>Agent 통제</strong> — 도구 허용 목록, 반복 호출 거부, 제한된 재시도, 로그 속 지시문은 데이터로만 취급</li>
-    <li><strong>RAG·Memory</strong> — 문서 출처 인용과 값 충돌 표시, 과거 조사 요약만 저장하고 비밀값은 가림</li>
-    <li>차단·격리는 실행하지 않고 <strong>“승인 필요” 제안</strong>으로만</li>
-  </ul>
+  <details>
+    <summary><span class="sid">5.4</span>WAF · 웹 프록시<span class="key">ModSecurity 차단 모드 · Squid 강제 경유</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>WAF</b> — nginx + ModSecurity(OWASP CRS), TLS 종단. 서버는 WAF 주소만 수신</li>
+        <li><b>SWG</b> — WPAD로 프록시 자동 설정, 직원 PC의 직접 80·443은 방화벽에서 차단</li>
+        <li>차단 목록 적용과 접속 목적지 기록, 서버의 외부 통신은 허용 목록 방식</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">5.5</span>서버 보안 · 관리망<span class="key">OOB 분리 · SSH 키 인증 · 점프 호스트</span></summary>
+    <div class="body">
+      <ul>
+        <li>모든 서버에 두 번째 NIC → <b>관리망을 서비스 경로와 분리</b></li>
+        <li>SSH는 <b>허용 사용자 + 키 인증</b>, 출발지는 점프 호스트와 관리 PC만</li>
+        <li>호스트 방화벽(firewalld·ufw), SELinux, DB 계정 최소 권한·감사</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">5.6</span>보안 관제 · Wazuh SIEM<span class="key">중앙 로그 수집 · 사용자 정의 탐지 규칙</span></summary>
+    <div class="body">
+      <ul>
+        <li>방화벽·IPS·프록시·서버 로그를 <b>syslog·에이전트로 중앙 수집</b></li>
+        <li>로그인 실패 반복, WAF 차단, DB 감사 이벤트 <b>사용자 정의 규칙</b></li>
+        <li>주요 서버 설정 파일 변경 감시(FIM), 설정·DB 백업 보관</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="sid">5.7</span>AI 기반 보안 조사 보조<span class="key">읽기 전용 도구 · 승인형 제안</span></summary>
+    <div class="body">
+      <ul>
+        <li>SIEM 경보를 조회·판정하는 <b>읽기 전용 MCP 도구</b>만 제공</li>
+        <li>차단·격리는 직접 실행하지 않고 <b>사람 승인이 필요한 제안</b>으로만</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
-<!-- 6 -->
+<!-- 06 -->
 <section id="design">
   <h2><span class="num">06</span>설계 결정</h2>
   <div class="decisions">
-    <article><h3>서버 구역을 pfSense 뒤로</h3><p><b>이유</b> 직원→서버, WAF→서버 통신을 모두 방화벽과 IPS가 보게 하려고</p><p><b>감수</b> WAF→서버 경로가 코어를 지나 경로가 길어짐</p></article>
-    <article><h3>WAF를 Transit에 두고 Core ACL로 보호</h3><p><b>이유</b> 직원 업무 웹 요청이 코어에서 바로 WAF로 가는 짧은 경로</p><p><b>감수</b> 직원→WAF 구간은 방화벽을 지나지 않아 ACL·호스트 방화벽·ModSecurity로 보완</p></article>
-    <article><h3>관리망을 서비스 경로와 분리</h3><p><b>이유</b> 관리·로그 통신이 서비스 방화벽 규칙에 의존하지 않고, SSH 출발지를 점프 호스트로 한정</p><p><b>감수</b> 관리망 내부 통제는 호스트 방화벽이 담당</p></article>
-    <article><h3>유출 통제는 목적지 기준</h3><p><b>이유</b> 암호화 트래픽 본문 검사의 한계와 개인정보 처리 위험</p><p><b>감수</b> 허용된 목적지를 악용한 유출은 탐지 불가</p></article>
-    <article><h3>VPN 선택자를 서버 대역으로 최소화</h3><p><b>이유</b> 지점에서 직원망·관리망으로 들어올 길을 없애려고</p><p><b>감수</b> 직원 PC는 SWG 주소(/32)만 추가해 프록시 경유로 지점 웹 접근</p></article>
-    <article><h3>AI Agent는 읽기 전용 + 승인형</h3><p><b>이유</b> 로그 속 지시문이나 모델 오판이 곧바로 차단·삭제가 되지 않게</p><p><b>감수</b> 대응이 사람의 승인을 기다리는 만큼 느림</p></article>
+    <article><h3>서버 구역을 방화벽 뒤로</h3><p>서버로 가는 모든 통신을 방화벽과 IPS가 보도록</p></article>
+    <article><h3>VPN 터널 범위 최소화</h3><p>지점에서 직원망·관리망으로 들어올 경로 자체를 제거</p></article>
+    <article><h3>관리망 분리</h3><p>관리 접근이 서비스 방화벽 규칙에 의존하지 않도록</p></article>
+    <article><h3>WAF는 Transit + Core ACL</h3><p>업무 웹 경로를 짧게, 빈틈은 ACL·호스트 방화벽으로 보완</p></article>
   </div>
 </section>
 
-<!-- 7 -->
-<section id="trouble">
-  <h2><span class="num">07</span>문제 해결</h2>
-  <div class="cases">
-    <article class="case">
-      <h3>Collapsed Core 구조의 규모 한계</h3>
-      <dl>
-        <dt>문제</dt><dd>Access를 늘릴수록 Core 포트가 모자라고 게이트웨이·이중화가 Core 두 대에 집중</dd>
-        <dt>해결</dt><dd>Dist 4대를 추가해 게이트웨이(SVI + HSRP)를 Dist로 이전, L2 전용 포트 제약은 라우팅 전용 VLAN과 SVI로 우회. 운영 중인 서비스는 중단 없이 전환</dd>
-        <dt>배운 점</dt><dd>사용자 수·포트 수·이중화 수준을 먼저 정하고 계층을 정해야 함</dd>
-      </dl>
-    </article>
-    <article class="case">
-      <h3>SIEM 서버 시계가 7시간 넘게 빨라짐</h3>
-      <dl>
-        <dt>문제</dt><dd>일시 중지 후 재개한 LogSRV의 시각이 실제보다 크게 앞서 경보 시각이 틀어짐</dd>
-        <dt>원인</dt><dd>VM 재개 시 시계가 멈춘 값에서 이어지고, chrony는 큰 오차를 천천히 보정(slew)</dd>
-        <dt>해결</dt><dd><code>chronyc tracking</code>으로 오차 확인 후 <code>chronyc makestep</code>으로 즉시 보정</dd>
-        <dt>재발 방지</dt><dd>재개한 VM은 시계부터 확인, 틀어진 시각의 경보에는 “시각 신뢰 불가” 표시</dd>
-      </dl>
-    </article>
-    <article class="case">
-      <h3>GNS3 가상 환경 이슈</h3>
-      <dl>
-        <dt>VLAN 소실</dt><dd>노드 디스크 부족으로 vlan.dat 저장 실패 → 디스크 확장 후 저장 여부 확인 절차 추가</dd>
-        <dt>MTU</dt><dd>가상 경로 MTU 문제로 패키지 설치 중단 → MTU 1400으로 조정</dd>
-      </dl>
-    </article>
-  </div>
-</section>
-
-<!-- 8 -->
+<!-- 07 -->
 <section id="changes">
-  <h2><span class="num">08</span>1단계 → 2단계 변경 요약</h2>
+  <h2><span class="num">07</span>1단계 → 2단계</h2>
   <div class="table-wrap"><table class="compare">
     <thead><tr><th>항목</th><th>1단계</th><th>2단계</th></tr></thead>
     <tbody>
       <tr><td>서버 게이트웨이</td><td>Dist (HSRP)</td><td>pfSense</td></tr>
-      <tr><td>경계 보안</td><td>없음</td><td>pfSense, IPS/IDS, WAF, SWG</td></tr>
-      <tr><td>VLAN 간 통제</td><td>없음</td><td>Core ACL, 방화벽, 호스트 방화벽</td></tr>
-      <tr><td>거점 간 연결</td><td>WAN 라우팅</td><td>IPsec VPN (터널 범위 최소화)</td></tr>
-      <tr><td>VLAN 400 / 401</td><td>WAN ↔ Core 링크</td><td>400은 Transit 구간, 401은 제거</td></tr>
-      <tr><td>부서 VLAN 이름</td><td>개발·인프라·네트워크·시스템·보안/QA/운영</td><td>DEV·ADM·HRF·SHOP·CS</td></tr>
-      <tr><td>웹과 DB</td><td>서버 한 대</td><td>ERP-WEB, IT-DB 분리</td></tr>
-      <tr><td>관리 접근</td><td>서비스망과 같은 경로</td><td>관리망(OOB) 분리, 점프 호스트</td></tr>
-      <tr><td>로그</td><td>서버별</td><td>Wazuh 중앙 수집·탐지</td></tr>
-      <tr><td>애플리케이션</td><td>쇼핑몰, QA 시스템</td><td>ERP + 데이터센터 API 연동</td></tr>
+      <tr><td>경계 보안</td><td>없음</td><td>방화벽 · IPS/IDS · WAF · SWG</td></tr>
+      <tr><td>거점 간 연결</td><td>WAN 라우팅</td><td>IPsec VPN</td></tr>
+      <tr><td>관리 접근</td><td>서비스망과 같은 경로</td><td>관리망(OOB) 분리</td></tr>
+      <tr><td>로그</td><td>서버별</td><td>SIEM 중앙 수집</td></tr>
+      <tr><td>웹·DB</td><td>한 서버</td><td>웹·DB 분리</td></tr>
     </tbody>
   </table></div>
 </section>
 
-<!-- 9 -->
+<!-- 08 -->
 <section id="diagrams">
-  <h2><span class="num">09</span>구성도</h2>
+  <h2><span class="num">08</span>구성도</h2>
   <p class="muted">이미지를 누르면 원본 크기로 열립니다.</p>
   <figure class="wide"><a href="img/00-overview.png" target="_blank" rel="noopener"><img src="img/00-overview.png" alt="전체 논리 구성도" loading="lazy"></a><figcaption>전체 논리 구성도 (2단계)</figcaption></figure>
-  <div class="gallery">
-    <figure><a href="img/01-edge-vpn.png" target="_blank" rel="noopener"><img src="img/01-edge-vpn.png" alt="외부·경계·VPN" loading="lazy"></a><figcaption>외부·경계·VPN</figcaption></figure>
-    <figure><a href="img/02-security.png" target="_blank" rel="noopener"><img src="img/02-security.png" alt="보안 계층" loading="lazy"></a><figcaption>보안 계층 (방화벽·IPS·WAF·SWG)</figcaption></figure>
-    <figure><a href="img/03-staff.png" target="_blank" rel="noopener"><img src="img/03-staff.png" alt="직원망" loading="lazy"></a><figcaption>직원망</figcaption></figure>
-    <figure><a href="img/04-servers.png" target="_blank" rel="noopener"><img src="img/04-servers.png" alt="서버망" loading="lazy"></a><figcaption>서버망</figcaption></figure>
-    <figure><a href="img/05-mgmt-logs.png" target="_blank" rel="noopener"><img src="img/05-mgmt-logs.png" alt="관리·로그·백업" loading="lazy"></a><figcaption>관리·로그·백업</figcaption></figure>
-    <figure><a href="img/06-erp-integration.png" target="_blank" rel="noopener"><img src="img/06-erp-integration.png" alt="ERP와 데이터센터 연동" loading="lazy"></a><figcaption>ERP와 데이터센터 연동</figcaption></figure>
-    <figure><a href="img/07-ai-agent.png" target="_blank" rel="noopener"><img src="img/07-ai-agent.png" alt="AI Agent" loading="lazy"></a><figcaption>AI Agent</figcaption></figure>
-  </div>
-  <h3>GNS3 실제 구성 화면</h3>
-  <div class="gallery two">
-    <figure><a href="img/real-topology-1.jpg" target="_blank" rel="noopener"><img src="img/real-topology-1.jpg" alt="1단계 GNS3 구성 화면" loading="lazy"></a><figcaption>1단계 GNS3 화면</figcaption></figure>
-    <figure><a href="img/real-topology.webp" target="_blank" rel="noopener"><img src="img/real-topology.webp" alt="2단계 GNS3 구성 화면" loading="lazy"></a><figcaption>2단계 GNS3 화면 (일부 메모는 구성 도중 단계 기준)</figcaption></figure>
-  </div>
+  <details>
+    <summary><span class="sid"></span>구역별 구성도<span class="key">경계·보안·직원망·서버망·관리망 등 7장</span></summary>
+    <div class="body">
+      <div class="gallery">
+        <figure><a href="img/01-edge-vpn.png" target="_blank" rel="noopener"><img src="img/01-edge-vpn.png" alt="외부·경계·VPN" loading="lazy"></a><figcaption>외부·경계·VPN</figcaption></figure>
+        <figure><a href="img/02-security.png" target="_blank" rel="noopener"><img src="img/02-security.png" alt="보안 계층" loading="lazy"></a><figcaption>보안 계층</figcaption></figure>
+        <figure><a href="img/03-staff.png" target="_blank" rel="noopener"><img src="img/03-staff.png" alt="직원망" loading="lazy"></a><figcaption>직원망</figcaption></figure>
+        <figure><a href="img/04-servers.png" target="_blank" rel="noopener"><img src="img/04-servers.png" alt="서버망" loading="lazy"></a><figcaption>서버망</figcaption></figure>
+        <figure><a href="img/05-mgmt-logs.png" target="_blank" rel="noopener"><img src="img/05-mgmt-logs.png" alt="관리·로그·백업" loading="lazy"></a><figcaption>관리·로그·백업</figcaption></figure>
+        <figure><a href="img/06-erp-integration.png" target="_blank" rel="noopener"><img src="img/06-erp-integration.png" alt="ERP와 데이터센터 연동" loading="lazy"></a><figcaption>ERP와 데이터센터 연동</figcaption></figure>
+        <figure><a href="img/07-ai-agent.png" target="_blank" rel="noopener"><img src="img/07-ai-agent.png" alt="AI 조사 보조" loading="lazy"></a><figcaption>AI 조사 보조</figcaption></figure>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary><span class="sid"></span>GNS3 실제 구성 화면<span class="key">1단계 · 2단계</span></summary>
+    <div class="body">
+      <div class="gallery">
+        <figure><a href="img/real-topology-1.jpg" target="_blank" rel="noopener"><img src="img/real-topology-1.jpg" alt="1단계 GNS3 구성 화면" loading="lazy"></a><figcaption>1단계 GNS3 화면</figcaption></figure>
+        <figure><a href="img/real-topology.webp" target="_blank" rel="noopener"><img src="img/real-topology.webp" alt="2단계 GNS3 구성 화면" loading="lazy"></a><figcaption>2단계 GNS3 화면</figcaption></figure>
+      </div>
+    </div>
+  </details>
 </section>
 
 </main>
@@ -396,5 +335,16 @@
   </div>
 </footer>
 
+<script>
+  const btn = document.querySelector('.toggle-all');
+  const all = () => document.querySelectorAll('main details');
+  btn.addEventListener('click', () => {
+    const open = btn.dataset.open !== 'true';
+    all().forEach(d => d.open = open);
+    btn.dataset.open = open;
+    btn.textContent = open ? '세부 항목 모두 접기' : '세부 항목 모두 펼치기';
+  });
+  window.addEventListener('beforeprint', () => all().forEach(d => d.open = true));
+</script>
 </body>
 </html>
